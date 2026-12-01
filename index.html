@@ -554,6 +554,26 @@ button.fstep.on{background:var(--green-2)}
   .grab{display:none}
   .toast{bottom:28px;left:244px}
 }
+/* игровод и уборка (30.11) */
+.n-ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #b9c0b3;background:#fff;display:grid;place-items:center}
+.n-ck.on{background:var(--green);border-color:var(--green)}
+.row.n-dn .rn{color:var(--ink-2)}
+.row span.rn,.row span.rs{display:block}
+.n-pg{height:8px;border-radius:5px;background:#e2e5dc;overflow:hidden}.n-pg i{display:block;height:100%;background:var(--green)}
+.n-sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e6e9e0;border-radius:12px;padding:4px}
+.n-sg button{border:0;background:none;min-height:44px;border-radius:9px;font:600 15px/1.2 var(--font);color:var(--ink-2)}.n-sg .on{background:#fff;color:var(--ink)}
+.n-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.n-nav b{font-size:16px;text-align:center}
+.n-nav button{flex:none;border:0;background:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:var(--green)}.n-nav button:disabled{color:#c3c8be}.n-nav svg{width:20px;height:20px}.n-nav .l svg{transform:scaleX(-1)}
+.n-opts{display:flex;flex-wrap:wrap;gap:8px}.n-opts button{border:0;border-radius:12px;background:var(--wash);min-height:46px;padding:8px 14px;font:600 15px/1.25 var(--font);color:var(--ink-2);text-align:left}.n-opts .on{background:var(--green);color:#fff}
+.n-lb{font-size:14px;color:var(--ink-2);margin:18px 0 8px}
+.n-in{display:block;width:100%;border:0;border-radius:12px;background:var(--wash);padding:12px 14px;min-height:48px;font:400 16px/1.4 var(--font);color:var(--ink);resize:vertical}textarea.n-in{min-height:84px}
+.n-opts+.n-in{margin-top:8px}
+.n-ok{color:var(--green);font-weight:600;font-size:15px}.n-wait{color:#a8620a;font-weight:600;font-size:15px}
+.n-tx{white-space:pre-line;overflow-wrap:anywhere}
+.n-foot{position:sticky;bottom:0;background:var(--paper);display:flex;flex-direction:column;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:2}
+.n-note{text-align:center;color:var(--ink-2);font-size:14px;padding-top:8px}
+.btn:disabled{opacity:.45}
+.n-plan+.n-plan{margin-top:26px}
 </style>
 </head>
 <body>
@@ -572,6 +592,7 @@ const PH={"book": "<path d=\"M232,44H160a43.86,43.86,0,0,0-32,13.85A43.86,43.86,
 /* значки стиля А: тонкий контур, как на утверждённом макете; остальные — Phosphor */
 const ICA={"home": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "road": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20 8.5 4M20 20 15.5 4M12 6v2.5M12 11v2.5M12 16v2.5\"/></svg>", "chart": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20V10M12 20V4M19 20v-7\"/></svg>", "student": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z\"/><path d=\"M12 6.5V19\"/></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M3 10h18M7 15h3\"/></svg>", "team": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M16 14.2c2.2.2 3.8 1.8 4.5 4.3\"/></svg>", "door": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15M4 20h16\"/><circle cx=\"14.5\" cy=\"12.5\" r=\".9\" fill=\"currentColor\"/></svg>", "book": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z\"/><path d=\"M17 7.5h2V20h-2\"/><path d=\"M8.5 9h5M8.5 12.5h5\"/></svg>", "bell": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/></svg>", "chev": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 6 6 6-6 6\"/></svg>", "x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"m13.5 6.5 4 4\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4\"/><path d=\"M10 16l-4-4 4-4M6 12h10\"/></svg>", "homeF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "roadF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20 8.5 4M20 20 15.5 4M12 6v2.5M12 11v2.5M12 16v2.5\"/></svg>", "chartF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20V10M12 20V4M19 20v-7\"/></svg>", "studentF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z\"/><path d=\"M12 6.5V19\"/></svg>", "walletF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M3 10h18M7 15h3\"/></svg>", "teamF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M16 14.2c2.2.2 3.8 1.8 4.5 4.3\"/></svg>", "doorF": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15M4 20h16\"/><circle cx=\"14.5\" cy=\"12.5\" r=\".9\" fill=\"currentColor\"/></svg>"};
 const ic=(n,c="")=>ICA[n]?ICA[n].replace("<svg ",`<svg class="ph${c?" "+c:""}" aria-hidden="true" `):`<svg class="ph${c?" "+c:""}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n]||""}</svg>`;
+ICA.bookF=ICA.book;
 const IC={chev:ic("chev","chev"),arrow:ic("chev")};
 
 /* ---------- state ---------- */
@@ -600,7 +621,8 @@ const RK={pickup:"վերցնել",dropoff:"տանել",clubgo:"տանել",clubb
 const isClub=r=>r.kind==="clubgo"||r.kind==="clubback"||r.kind==="clubself";
 const lc=t=>String(t||"").toLowerCase();
 const mySubjects=()=>{const me=meS();return me?(me.subjects&&me.subjects.length?me.subjects:(me.subject?[me.subject]:[])):[]};
-const ROLE={owner:"տնօրեն",coord:"համակարգող",teacher:"մանկավարժ",cook:"խոհարար"};
+const ROLE={owner:"տնօրեն",coord:"համակարգող",teacher:"մանկավարժ",cook:"խոհարար",play:"խաղավար",cleaner:"մաքրուհի"};
+const escorts=()=>workers().filter(s=>!["cook","play","cleaner"].includes(s.role));
 const roleLine=s=>s?(s.role==="teacher"||s.role==="coord")&&s.subject?(s.role==="coord"?"համակարգող · ":"")+s.subject:ROLE[s.role]||"":"";
 const grade=k=>k.grade?k.grade+"-րդ դասարան":"";
 
@@ -669,6 +691,7 @@ function groupsOf(list){const g=[];list.forEach(r=>{const key=r.time+"|"+r.schoo
 /* ---------- alerts ---------- */
 function alerts(D,now){
   const out=[],st=S.settings;
+  ((S.nl&&S.nl.incidents)||[]).filter(x=>x.day===S.day).forEach(x=>out.push({u:now-x.at<3600000?1:0,act:"nl-inc",t:"Դեպք՝ "+x.type,s:(x.names?x.names+". ":"")+x.text,right:hm(x.at),i:"warn"}));
   liveRoutes().forEach(r=>{if(rstat(r,now).st!=="late")return;
     const S2={pickup:"Չեն վերցրել դպրոցից, գնում է՝ ",dropoff:"Պետք էր տանել դպրոց, տանում է՝ ",clubgo:"Պետք էր տանել "+lc(r.school)+", տանում է՝ ",clubback:"Չեն բերել "+lc(r.school)+"ից, բերում է՝ "}[r.kind];
     out.push({u:1,kid:r.kid,t:kidName(r.kid),s:S2+sname(r.staff),right:r.time,i:"clock"})});
@@ -683,7 +706,7 @@ function alerts(D,now){
   out.forEach(a=>a.txt=a.t+". "+a.s);
   return out;
 }
-const arow=a=>`<${a.kid?"button":"div"} class="row arow"${a.kid?` data-act="open" data-kid="${esc(a.kid)}"`:""}><span class="av ${a.u?"s-bad":"s-warn"}"></span><span class="rm"><span class="rn">${esc(a.t)}</span><span class="rs">${esc(a.s)}</span></span>${a.right?`<time class="rt num${a.u?" u":""}">${esc(a.right)}</time>`:""}${a.kid?IC.chev:""}</${a.kid?"button":"div"}>`;
+const arow=a=>`<${a.kid||a.act?"button":"div"} class="row arow"${a.kid?` data-act="open" data-kid="${esc(a.kid)}"`:a.act?` data-act="${a.act}"`:""}><span class="av ${a.u?"s-bad":"s-warn"}"></span><span class="rm"><span class="rn">${esc(a.t)}</span><span class="rs">${esc(a.s)}</span></span>${a.right?`<time class="rt num${a.u?" u":""}">${esc(a.right)}</time>`:""}${a.kid||a.act?IC.chev:""}</${a.kid||a.act?"button":"div"}>`;
 const banner=a=>`<${a.kid?"button":"div"} class="ban${a.u?" u":""}"${a.kid?` data-act="open" data-kid="${esc(a.kid)}"`:""}><span class="ti">${ic(a.i||"warn")}</span><span class="bt"><b>${esc(a.t)}</b><span>${esc(a.s)}</span></span>${a.right?`<time class="num">${esc(a.right)}</time>`:""}${a.kid?IC.chev:""}</${a.kid?"button":"div"}>`;
 
 /* ---------- pieces ---------- */
@@ -709,7 +732,7 @@ function pushCard(){
     return ios&&!standalone?`<div class="hint"><span class="hint-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Ծանուցումներ</b>Ծանուցումներ ստանալու համար նախ ավելացրեք հավելվածը գլխավոր էկրանին և բացեք այնտեղից։</div></div>`:"";}
   if(Notification.permission==="denied")return `<div class="hint"><span class="hint-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Ծանուցումներն անջատված են</b>Միացրեք դրանք հեռախոսի կարգավորումներում՝ Վիկտորյա հավելվածի համար։</div></div>`;
   if(Notification.permission==="granted")return "";
-  return `<div class="hint"><span class="hint-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Միացրեք ծանուցումները</b>Կիմանաք, երբ է ժամը գնալ դպրոց${meS()&&meS().role!=="teacher"?", և եթե ինչ-որ բան այն չէ":""}։<div style="margin-top:10px"><button class="btn sm pri" data-act="push-on">Միացնել</button></div></div></div>`;
+  return `<div class="hint"><span class="hint-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Միացրեք ծանուցումները</b>${meS()&&meS().role==="play"?"Կիմանաք, երբ Իլոնան հաստատի խաղերի պլանը":"Կիմանաք, երբ է ժամը գնալ դպրոց"+(meS()&&meS().role!=="teacher"?", և եթե ինչ-որ բան այն չէ":"")}։<div style="margin-top:10px"><button class="btn sm pri" data-act="push-on">Միացնել</button></div></div></div>`;
 }
 const b64uToU8=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function subscribePush(test){
@@ -770,7 +793,7 @@ function routesScreen(D,now,assign){
   const ns=S.marks.find(m=>m.kind==="noschool");
   const toggle=assign?(ns?`<div class="ok" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px">Այսօր դպրոցներում դաս չկա. ճանապարհը անջատված է։</span><button class="btn sm line" data-act="delmark" data-id="${esc(ns.id)}">Վերականգնել</button></div>`:`<button class="btn line full" data-act="noschool">Այսօր դպրոցներում դաս չկա</button>`):"";
   if(!list.length) return `<div class="stack">${toggle}${sec("Այսօրվա ճանապարհը",null,emptyP(ns?"Այսօր ճանապարհ չկա։":"Այսօր դպրոցների ժամանակացույցում ոչինչ չկա։ Դասերի ժամերը լրացվում են աղյուսակի «Расписание школ» թերթում։"))}</div>`;
-  const people=workers().filter(s=>s.role!=="cook");
+  const people=escorts();
   let body="";
   groupsOf(list).forEach(g=>{
     body+=`<div class="grp"><b class="num">${esc(g.r.time)} · ${esc(g.r.school||"դպրոց")}</b><span>${RK[g.r.kind]||""} · ${g.items.length}</span></div>`;
@@ -805,7 +828,7 @@ function nowScreen(D,now){
   const teachers=workers().filter(s=>s.role==="teacher"||s.role==="coord");
   const teachH=teachers.length?sec("Մանկավարժները",null,panel(teachers.map(s=>{const n=D.kids.filter(k=>k.place==="class"&&k.teacher===s.id).length,mx=S.settings.teacherMax||3;
     return `<div class="row"><span class="av ${n>mx?"s-bad":n?"p-class":""}"></span><div class="rm"><div class="rn">${esc(s.name)}</div><div class="rs">${esc((s.subjects&&s.subjects.length?s.subjects.join(", "):s.subject)||ROLE[s.role]||"")}</div></div><div class="rt num${n>mx?" u":""}">${n?n+" երեխա":"ազատ է"}</div></div>`}).join(""))):"";
-  return `<div class="stack">${tiles}${installHint()}${pushCard()}<div class="nowg"><div class="g-al">${alH}</div><div class="g-li stack">${listH}</div>${teachH?`<div class="g-te">${teachH}</div>`:""}</div></div>`;
+  return `<div class="stack">${tiles}${installHint()}${pushCard()}<div class="nowg"><div class="g-al">${alH}${nlSec()?`<div style="height:26px"></div>${nlSec()}`:""}</div><div class="g-li stack">${listH}</div>${teachH?`<div class="g-te">${teachH}</div>`:""}</div></div>`;
 }
 
 const DESK=()=>window.matchMedia("(min-width:960px)").matches;
@@ -874,10 +897,10 @@ function dashScreen(D,now){
     return `<div class="col"><div class="tl"><span>${c?`<i style="background:var(--${c})"></i>`:""}${name}</span><em>${ks.length}</em></div><div class="panel">${ks.length?ks.slice(0,lim).map(k=>placeRow(k,now)).join("")+(lim<ks.length?`<button class="row" data-act="expand" data-v="${p}"><span class="rm" style="color:var(--green);font-weight:600">Եվս ${ks.length-lim}</span></button>`:""):`<div class="none">${q?"Չի գտնվել":"Ոչ ոք"}</div>`}</div></div>`};
   if(S.filter==="noeat"||S.filter==="nohw"){const miss=list.filter(k=>k.arrivedAt&&(S.filter==="noeat"?!k.ate:!Object.keys(k.done).length));
     const boardF=`<div class="board" style="grid-template-columns:1fr"><div class="col"><div class="tl"><span>${S.filter==="noeat"?"Դեռ չեն կերել":"Դասերը դեռ չեն արել"}</span><em>${miss.length}</em></div><div class="panel">${miss.length?miss.map(k=>placeRow(k,now)).join(""):`<div class="none">Բոլորը</div>`}</div></div></div>`;
-    return `<div class="stack"><div class="dash">${tDay}${tAl}</div><div class="dash d2">${tNow}${tRoad}${tTe}</div><div class="dgrp">Ամիս և շաբաթ</div><div class="dash d3">${tPay}${tLate}${tKids}</div><div class="dsec" id="kidlist"><h2>Ընտրված՝ <button class="lnk" data-act="filter" data-v="all">ցույց տալ բոլորին</button></h2>${search()}</div>${boardF}${pushCard()}</div>`}
+    return `<div class="stack"><div class="dash">${tDay}${tAl}</div><div class="dash d2">${tNow}${tRoad}${tTe}</div>${nlTiles()}<div class="dgrp">Ամիս և շաբաթ</div><div class="dash d3">${tPay}${tLate}${tKids}</div><div class="dsec" id="kidlist"><h2>Ընտրված՝ <button class="lnk" data-act="filter" data-v="all">ցույց տալ բոլորին</button></h2>${search()}</div>${boardF}${pushCard()}</div>`}
   const main4=PLACES.slice(0,4).filter(([p])=>!f||p===f),rest=PLACES.slice(4);
   const board=`<div class="board"${f?' style="grid-template-columns:1fr"':""}>${main4.map(col).join("")}</div>${f?"":`<div class="board small">${rest.map(col).join("")}</div>`}`;
-  return `<div class="stack"><div class="dash">${tDay}${tAl}</div><div class="dash d2">${tNow}${tRoad}${tTe}</div><div class="dgrp">Ամիս և շաբաթ</div><div class="dash d3">${tPay}${tLate}${tKids}</div><div class="dsec" id="kidlist"><h2>Բոլոր երեխաները</h2>${search()}</div>${board}${pushCard()}</div>`;
+  return `<div class="stack"><div class="dash">${tDay}${tAl}</div><div class="dash d2">${tNow}${tRoad}${tTe}</div>${nlTiles()}<div class="dgrp">Ամիս և շաբաթ</div><div class="dash d3">${tPay}${tLate}${tKids}</div><div class="dsec" id="kidlist"><h2>Բոլոր երեխաները</h2>${search()}</div>${board}${pushCard()}</div>`;
 }
 let lastDesk=null;window.matchMedia("(min-width:960px)").addEventListener("change",()=>{try{render()}catch(e){}});
 function cookScreen(D,now){
@@ -958,7 +981,7 @@ function clubLine(c){const d=CDAYS.filter(x=>c.days.includes(x[0])).map(x=>x[1])
 function clubsSec(k){const l=(S.clubs||[]).filter(c=>c.kid===k.id);
   return `<section class="kclubs"><div class="sec-h"><h2>Խմբակներ</h2></div>${l.map(c=>{const t=clubLine(c);return `<button class="kclub" data-act="club-open" data-kid="${esc(k.id)}" data-id="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(t[0])}</small><small>${esc(t[1])}</small></span><em>Փոխել</em></button>`}).join("")}<button class="kclub add" data-act="club-open" data-kid="${esc(k.id)}">+ Ավելացնել խմբակ</button></section>`}
 function clubFormHtml(){const sh=S.sheet,k=kidById(sh.kid)||{},c=(S.clubs||[]).find(x=>x.id===sh.id)||{days:[],goMode:"staff",backMode:"staff"};
-  const people=workers().filter(s=>s.role!=="cook");
+  const people=escorts();
   const pid=n=>{const p=people.find(x=>x.name===n);return p?p.id:""};
   const so=(v)=>`<option value="">—</option>`+people.map(p=>`<option value="${esc(p.id)}"${p.id===v?" selected":""}>${esc(p.name)}</option>`).join("");
   const mo=(list,v)=>list.map(m=>`<option value="${m[0]}"${m[0]===v?" selected":""}>${m[1]}</option>`).join("");
@@ -975,7 +998,7 @@ function clubFormHtml(){const sh=S.sheet,k=kidById(sh.kid)||{},c=(S.clubs||[]).f
     <div class="acts"><button class="btn full pri" data-act="club-save">Պահպանել</button>${c.id?`<button class="btn full line" data-act="club-del" style="color:var(--red)">Ջնջել խմբակը</button>`:""}<button class="btn full line" data-act="close">Չեղարկել</button></div>`}
 function kidEditHtml(){
   const e=S.edit;if(!e)return `<div class="empty">Բեռնվում է…</div>`;
-  const people=workers().filter(s=>s.role!=="cook");
+  const people=escorts();
   const opt=(v)=>`<option value="">—</option>`+people.map(p=>`<option value="${esc(p.id)}"${p.id===v?" selected":""}>${esc(p.name)}</option>`).join("");
   const f=(id,label,val,extra)=>`<label>${label}<input data-f="${id}" type="text" value="${esc(val||"")}" autocomplete="off"${extra||""}></label>`;
   let h=`<div class="sh-n" style="margin-bottom:8px">${e.id?"Երեխայի քարտ":"Նոր երեխա"}</div><div class="kform">
@@ -1061,7 +1084,7 @@ function cleanHtml(h){const t=document.createElement("template");t.innerHTML=h;c
   return t.innerHTML}
 
 /* ---------- сотрудники (только Илона) ---------- */
-const ROLE_OPT=[["teacher","Մանկավարժ"],["coord","Համակարգող"],["cook","Խոհարար"]];
+const ROLE_OPT=[["teacher","Մանկավարժ"],["coord","Համակարգող"],["cook","Խոհարար"],["play","Խաղավար"],["cleaner","Մաքրուհի"]];
 function teamScreen(){
   if(!S.admin){if(!S.adminLoading){S.adminLoading=1;Promise.all([api("api_staffAdmin",S.code),api("api_docReads",S.code).catch(()=>null)]).then(([l,r])=>{S.admin=l;S.docReads=r;S.adminLoading=0;render()}).catch(()=>{S.adminLoading=0;S.adminErr=1;render()})}
     return `<div class="stack">${sec("Աշխատակիցներ",null,(S.adminErr?emptyP("Չհաջողվեց բեռնել։ Փորձեք նորից։"):`<div style="padding:12px 0"><div class="skel"><i></i><i></i><i></i></div></div>`))}</div>`}
@@ -1079,9 +1102,202 @@ function teamScreen(){
   return h+`</div>`;
 }
 
+/* ---------- игровод, уборка и что о них видят Илона и Тамара ---------- */
+const N_CHK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const N_INC=[["injury","Վնասվածք"],["fight","Վեճ"],["other","Այլ"]],N_BUY=[["bags","Աղբի տոպրակ"],["paper","Թուղթ"],["cleaner","Մաքրող նյութ"],["other","Այլ"]],N_WHY=[["kids","Երեխաներ կային"],["time","Չհասցրի"],["other","Այլ պատճառ"]];
+const N_MUST=["day","fri","two"],N_FREQ={two:"Երկու օրը մեկ",week:"Շաբաթը մեկ անգամ",fort:"Երկու շաբաթը մեկ",water:"Շաբաթը մեկ կամ երեք օրը մեկ անգամ",need:"Երբ պետք է"};
+const newRid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+const dm=d=>d?d.slice(8,10)+"."+d.slice(5,7):"";
+const dLong=t=>{const d=new Date(t);return d.getDate()+" "+MG[d.getMonth()]};
+const blurAll=()=>{const e=document.activeElement;if(e&&e.blur)e.blur()};
+const ckRow=(on,t,sub,right,attrs)=>`<button class="row${on?" n-dn":""}" ${attrs}><span class="n-ck${on?" on":""}">${on?N_CHK:""}</span><span class="rm"><span class="rn">${esc(t)}</span>${sub?`<span class="rs">${esc(sub)}</span>`:""}</span>${right?`<span class="rt num">${esc(right)}</span>`:""}</button>`;
+const nOpts=(k,list,sel,multi)=>`<div class="n-opts">${list.map(([v,l])=>{const on=multi?(sel||[]).includes(v):sel===v;return `<button type="button" class="${on?"on":""}" data-act="nf" data-k="${esc(k)}" data-v="${esc(v)}"${multi?' data-m="1"':""} aria-pressed="${on}">${esc(l)}</button>`}).join("")}</div>`;
+const nInput=(k,v,ph,max)=>`<input class="n-in" data-nf="${esc(k)}" type="text" maxlength="${max||100}" value="${esc(v||"")}" placeholder="${esc(ph||"")}" aria-label="${esc(ph||"")}" autocomplete="off">`;
+const nArea=(k,v,label)=>`<textarea class="n-in" data-nf="${esc(k)}" maxlength="400" rows="3" aria-label="${esc(label)}">${esc(v||"")}</textarea>`;
+/* номер запроса: повтор того же содержания не задваивается, а исправленный текст уходит как новый */
+function fRid(f,body){const sig=JSON.stringify(body);if(f.sig!==sig){f.sig=sig;f.rid=newRid()}return f.rid}
+const N_ERR={changed:"Պլանն արդեն փոխվել է։ Ստուգեք նոր տարբերակը։",need_why:"Նշեք յուրաքանչյուր տեղամասի պատճառը",need_note:"Գրեք, թե ինչ է պետք գնել",empty:"Լրացրեք դատարկ դաշտը",bad_period:"Այս ամսաթվի պլանն արդեն փակ է",no_right:"Այս գործողությունը ձեզ համար չէ։"};
+async function nCall(fn,...x){
+  try{const r=await api(fn,S.code,...x);S.nlAt=Date.now();lastSig="";return {ok:1,r}}
+  catch(e){if(/bad_pin|locked/.test(e.message)){logout("Կոդը այլևս չի գործում։ Մուտք գործեք նորից։");return {err:e.message}}
+    toast(e.message==="offline"?"Կապ չկա։ Չուղարկվեց, փորձեք նորից։":N_ERR[e.message]||"Չպահպանվեց։ Փորձեք նորից։");return {err:e.message}}}
+
+/* Нелли: сегодня */
+function playScreen(tab,now){
+  const p=S.play;if(!p)return `<div class="skel"><i></i><i></i><i></i></div>`;
+  if(tab==="plan")return planScreen(p);
+  const c=p.checks||{},n=(c.setup?1:0)+(c.tidy?1:0);
+  const rank=k=>k.done.length?2:now-k.since>S.settings.playMax*60000?0:1;
+  const kids=[...p.kids].sort((a,b)=>rank(a)-rank(b)||a.since-b.since);
+  const row=k=>{const r=rank(k);return `<div class="row"><div class="av s-${r===0?"warn":"play"}"></div><div class="rm"><div class="rn">${esc(k.name)}</div><div class="rs${r===0?" w":""}">${r===2?"Արել է՝ "+esc(k.done.join(", ")):r===0?"Դասերը դեռ չի արել":"Սպասում է դասի հերթին"}</div></div><div class="rt num">${dur(now-k.since)}</div></div>`};
+  return `<div class="stack">${installHint()}${pushCard()}${sec("Այսօրվա աշխատանքը",n+"/2",panel(
+    ckRow(!!c.setup,"Խաղերը սեղաններին են","Ըստ օրվա պլանի",c.setup?hm(c.setup.at):"",`data-act="pcheck" data-id="setup" aria-pressed="${!!c.setup}"`)+
+    ckRow(!!c.tidy,"Խաղալիքներն իրենց տեղերում են","Նշել խաղերից հետո",c.tidy?hm(c.tidy.at):"",`data-act="pcheck" data-id="tidy" aria-pressed="${!!c.tidy}"`)))}
+    ${sec("Խաղասենյակում",kids.length,kids.length?panel(kids.map(row).join("")):emptyP("Հիմա խաղասենյակում երեխա չկա։"))}
+    <button class="btn line full" data-act="inc-open">Դեպք եղավ</button></div>`;
+}
+/* план игр */
+const utc=d=>new Date(d+"T12:00:00Z"),addD=(d,n)=>new Date(utc(d).getTime()+n*86400000).toISOString().slice(0,10);
+function planPeriods(t){const d0=S.day||dayKey(NOW());
+  if(t==="month"){const [y,m]=d0.split("-").map(Number);return [0,1].map(i=>{const x=new Date(Date.UTC(y,m-1+i,1));return x.toISOString().slice(0,7)})}
+  if(t==="week"){const mon=addD(d0,-((utc(d0).getUTCDay()+6)%7));return [0,1,2,3].map(i=>addD(mon,i*7))}
+  const out=[];for(let i=0;out.length<10;i++){const x=addD(d0,i),w=utc(x).getUTCDay();if(w>0&&w<6)out.push(x)}return out}
+const planName=(t,p)=>t==="month"?monthName(p):t==="week"?"Շաբաթ՝ "+dm(p)+" - "+dm(addD(p,4)):dateHy(new Date(p+"T12:00:00").getTime());
+const planOf=(list,t,p)=>(list||[]).find(x=>x.type===t&&x.period===p);
+const planStatus=p=>p.ok?`<div class="n-ok">${esc(p.okBy)}ն հաստատել է, ${dLong(p.okAt)}</div>`:`<div class="n-wait">Սպասում է Իլոնայի հաստատմանը</div>`;
+function planBody(p){
+  const it=[["Ակտիվ խաղ",p.active],["Ինտելեկտուալ խաղ",p.mind],["Ձեռքի աշխատանք",p.craft]].filter(x=>x[1]);
+  const r=(a,b)=>`<div class="row"><div class="rm"><div class="rs">${a}</div><div class="rn n-tx">${esc(b)}</div></div></div>`;
+  return (it.length?sec("Խաղեր և ձեռքի աշխատանք",it.length,panel(it.map(x=>r(x[0],x[1])).join(""))):"")+(p.tables.length?sec("Դնել սեղաններին",null,panel(p.tables.map((x,i)=>r("Սեղան "+(i+1),x)).join(""))):"");
+}
+function planScreen(p){
+  const v=S.pl=S.pl||{t:"day",i:0},ps=planPeriods(v.t);if(v.i>=ps.length)v.i=0;const per=ps[v.i],pl=planOf(p.plans,v.t,per);
+  return `<div class="stack"><div><div class="n-sg">${[["day","Օր"],["week","Շաբաթ"],["month","Ամիս"]].map(x=>`<button class="${v.t===x[0]?"on":""}" data-act="pl-type" data-v="${x[0]}" aria-pressed="${v.t===x[0]}">${x[1]}</button>`).join("")}</div>
+    <div class="n-nav"><button class="l" data-act="pl-nav" data-d="-1" aria-label="Նախորդը"${v.i?"":" disabled"}>${ic("chev")}</button><b>${esc(planName(v.t,per))}</b><button data-act="pl-nav" data-d="1" aria-label="Հաջորդը"${v.i<ps.length-1?"":" disabled"}>${ic("chev")}</button></div>${pl?planStatus(pl):""}</div>
+    ${pl?planBody(pl):emptyP("Պլանը դեռ գրված չէ։")}
+    <div><button class="btn line full" data-act="plan-edit" data-t="${v.t}" data-p="${per}">${pl?"Փոխել պլանը":"Գրել պլանը"}</button><div class="n-note">${pl?"Փոփոխված պլանը Իլոնան նորից կհաստատի":"Պլանը կհաստատի Իլոնան"}</div></div></div>`;
+}
+function planEditHtml(){
+  const f=S.f,own=isOwner();
+  return `<div class="sh-n">${esc(planName(f.t,f.p))}</div>${f.cur?`<div class="n-lb">Մինչ դուք գրում էիք, պլանը փոխվել է։ Հիմա այնտեղ գրված է՝</div>${planBody(f.cur)}<div class="n-lb">Եթե պահպանեք, կմնա ձեր տարբերակը։</div>`:""}
+    <div class="n-lb">Ակտիվ խաղ</div>${nArea("active",f.active,"Ակտիվ խաղ")}<div class="n-lb">Ինտելեկտուալ խաղ</div>${nArea("mind",f.mind,"Ինտելեկտուալ խաղ")}<div class="n-lb">Ձեռքի աշխատանք</div>${nArea("craft",f.craft,"Ձեռքի աշխատանք")}
+    ${f.t==="day"?`<div class="n-lb">Դնել սեղաններին</div><div class="n-opts">${[0,1,2,3].map(i=>nInput("table"+i,f["table"+i],"Սեղան "+(i+1))).join("")}</div>`:""}
+    <div class="acts"><button class="btn full pri" data-act="plan-save">${own?"Պահպանել և հաստատել":"Ուղարկել հաստատման"}</button><button class="btn full line" data-act="${own?"nl-plans":"close"}">Չեղարկել</button></div>`;
+}
+function incHtml(){
+  const f=S.f,short=n=>{const w=String(n).split(/\s+/);return w.length>1?w[0]+" "+w[1][0]+".":n};
+  const now=(S.play&&S.play.kids)||[],known=new Set(now.map(k=>k.id));
+  const list=now.map(k=>[k.id,k.name]).concat(f.kids.filter(x=>!known.has(x)).map(x=>[x,f.names[x]||""])),cnt={};
+  list.forEach(x=>{const s=short(x[1]);cnt[s]=(cnt[s]||0)+1});
+  return `<div class="sh-n">Ի՞նչ է պատահել</div><div class="sh-s">Իլոնան և Թամարան անմիջապես ծանուցում կստանան։</div>
+    <div class="n-lb">Ո՞ր երեխայի հետ</div>${list.length?nOpts("kids",list.map(x=>[x[0],cnt[short(x[1])]>1?x[1]:short(x[1])]),f.kids,1):""}<div class="sh-s">Կարող եք ընտրել մի քանի երեխա։ Եթե երեխան ցուցակում չէ, անունը գրեք ներքևում։</div>
+    <div class="n-lb">Դեպքը</div>${nOpts("type",N_INC,f.type)}
+    <div class="n-lb">Կարճ նկարագրեք</div>${nArea("text",f.text,"Կարճ նկարագրեք")}
+    <div class="acts"><button class="btn full pri" data-act="inc-send">Ուղարկել</button><button class="btn full line" data-act="close">Չեղարկել</button></div>`;
+}
+
+/* Люда */
+const cleanKey=()=>S.day+"|"+S.me;
+function draftAll(){if(!S.cd||S.cd.k!==cleanKey()){S.cd={k:cleanKey(),a:{}};try{const x=JSON.parse(ls.get("vk-clean")||"null");if(x&&x.k===cleanKey())S.cd=x}catch(e){}}return S.cd.a}
+function draftSave(){ls.set("vk-clean",JSON.stringify(S.cd))}
+const areaIds=a=>draftAll()[a.id]||a.done;
+const mustOf=a=>a.items.filter(i=>N_MUST.includes(i.freq));
+const waitTxt=n=>"Սպասեք. խաղասենյակում դեռ "+n+" երեխա կա";
+function cleanScreen(){
+  const c=S.clean;if(!c)return `<div class="skel"><i></i><i></i><i></i><i></i></div>`;
+  const ready=c.areas.filter(a=>a.ready).length,tot=c.areas.length;
+  const row=a=>{const m=mustOf(a),n=m.filter(i=>areaIds(a).includes(i.id)).length;
+    const sub=a.ready?"":[a.id==="base"&&c.inPlay?waitTxt(c.inPlay):"",n?"Արված է "+n+"-ը "+m.length+"-ից":""].filter(Boolean).join(". ");
+    return ckRow(a.ready,a.name,sub,a.ready?hm(a.at):"",`data-act="area" data-id="${esc(a.id)}"`)};
+  const buy=c.supplies||[];
+  return `<div class="stack"><div class="n-pg" role="img" aria-label="${ready}/${tot}"><i style="width:${ready/tot*100}%"></i></div>${installHint()}${c.end?`<div class="n-ok">Օրն ավարտված է, ${hm(c.end.at)}</div>`:""}
+    ${sec("Այսօր, վերևից ներքև",ready+"/"+tot,panel(c.areas.map(row).join("")))}
+    ${buy.length?`<div class="sh-s">Արդեն հայտնել եք, որ վերջացել է՝ ${esc(buy.map(x=>x.note||x.label).join(", "))}</div>`:""}
+    <div class="n-foot"><button class="btn ${c.end?"line":"pri"} full" data-act="end-open">${c.end?"Փոխել օրվա ամփոփումը":"Ավարտել օրը"}</button><button class="btn line full" data-act="buy-open">Ինչ-որ բան վերջացել է</button></div></div>`;
+}
+function areaHtml(){
+  const c=S.clean,a=c&&c.areas.find(x=>x.id===S.sheet.kid);if(!a)return "";
+  const ids=areaIds(a),on=i=>ids.includes(i.id),must=mustOf(a),left=must.filter(i=>!on(i)).length;
+  const dirty=a.items.some(i=>on(i)!==a.done.includes(i.id));
+  const grp=(t,l)=>l.length?sec(t,l.filter(on).length+"/"+l.length,panel(l.map(i=>ckRow(on(i),i.label,i.freq==="day"||i.freq==="fri"?"":[i.freq==="need"||i.freq==="fort"?"":N_FREQ[i.freq],i.last?(i.freq==="need"||i.freq==="fort"?"Վ":"վ")+"երջին անգամ՝ "+dm(i.last):""].filter(Boolean).join(", "),"",`data-act="area-tog" data-id="${esc(i.id)}" aria-pressed="${on(i)}"`)).join(""))):"";
+  const g=f=>a.items.filter(i=>f.includes(i.freq));
+  const lbl=a.ready?(left?"Նշել, որ դեռ պատրաստ չէ":"Պահպանել"):"Պատրաստ է";
+  return `<div class="sh-n">${esc(a.name)}</div>${a.note?`<div class="sh-s">${esc(a.note)}</div>`:""}${a.id==="base"&&!a.ready&&c.inPlay?`<div class="n-wait" style="margin-top:8px">${waitTxt(c.inPlay)}</div>`:""}
+    <div class="stack" style="margin-top:18px">${grp("Ամեն օր",g(["day"]))}${grp("Այսօր ուրբաթ է",g(["fri"]))}${grp("Այսօր հերթն է",g(["two"]))}${grp("Այս շաբաթ, երբ հարմար է",g(["week"]))}${grp("Երկու շաբաթը մեկ",g(["fort"]))}${grp("Ծաղիկներ",g(["water"]))}${grp("Երբ պետք է",g(["need"]))}
+    <div class="acts" style="margin-top:0">${!a.ready&&left?`<div class="sh-s">Մնացել է ${left} պարտադիր գործ</div>`:""}<button class="btn full pri" data-act="area-save" data-id="${esc(a.id)}"${(!a.ready&&left)||(a.ready&&!dirty)?" disabled":""}>${lbl}</button><button class="btn full line" data-act="close">Փակել</button></div></div>`;
+}
+const endLeft=()=>((S.clean&&S.clean.areas)||[]).filter(a=>!a.ready&&!mustOf(a).every(i=>areaIds(a).includes(i.id)));
+function buyFields(f){return nOpts("buy",N_BUY,f.buy,1)+(f.buy.includes("other")?nInput("note",f.note,"Ի՞նչ է պետք գնել"):"")}
+function endHtml(){
+  const f=S.f,left=endLeft();
+  return `<div class="sh-n">Ավարտել օրը</div><div class="sh-s">${left.length?(left.length===1?"Մեկ տեղամաս":left.length+" տեղամաս")+" դեռ պատրաստ չէ։ Նշեք պատճառը։":"Բոլոր տեղամասերը պատրաստ են։"}</div>
+    ${left.map(a=>`<div class="n-lb">${esc(a.name)}</div>${nOpts("why_"+a.id,N_WHY,f["why_"+a.id])}${f["why_"+a.id]==="other"?nInput("txt_"+a.id,f["txt_"+a.id],"Գրեք պատճառը"):""}`).join("")}
+    <div class="n-lb">Ի՞նչ է վերջացել</div>${buyFields(f)}
+    <div class="n-lb">Վերջում</div><div class="panel">${ckRow(!!f.bags,"Աղբի տոպրակները վերցրել եմ ինձ հետ","","",`data-act="nf" data-k="bags" data-v="1" aria-pressed="${!!f.bags}"`)}</div>
+    <div class="sh-s" style="margin-top:14px">Թամարան կտեսնի՝ ինչն է մնացել և ինչ պետք է գնել։</div>
+    <div class="acts"><button class="btn full pri" data-act="end-send">Ուղարկել և ավարտել</button><button class="btn full line" data-act="close">Վերադառնալ</button></div>`;
+}
+function buyHtml(){return `<div class="sh-n">Ի՞նչ է վերջացել</div><div class="sh-s">Թամարան ծանուցում կստանա։</div><div style="height:16px"></div>${buyFields(S.f)}<div class="acts"><button class="btn full pri" data-act="buy-send">Ուղարկել</button><button class="btn full line" data-act="close">Չեղարկել</button></div>`}
+
+/* Илона и Тамара */
+const N_LEFT=c=>c.areas.filter(a=>!a.ready);
+function nlRows(){
+  const n=S.nl;if(!n)return null;
+  const row=(act,dot,t,s,right,w)=>`<button class="row" data-act="${act}"><span class="av ${dot}"></span><span class="rm"><span class="rn">${esc(t)}</span><span class="rs${w?" w":""}">${esc(s)}</span></span>${right?`<span class="rt num">${esc(right)}</span>`:""}${IC.chev}</button>`;
+  const play=[],clean=[];
+  if(n.hasPlay){const wait=n.plans.filter(p=>!p.ok).length,td=planOf(n.plans,"day",S.day),c=n.checks||{};
+    play.push(row("nl-plans",wait?"s-warn":td?"s-play":"","Խաղերի պլան",wait?"Հաստատման է սպասում "+wait+" պլան":td?"Այսօրվա պլանը հաստատված է":"Այսօրվա պլանը դեռ գրված չէ","",!!wait));
+    play.push(`<div class="row"><span class="av ${c.setup||c.tidy?"s-play":""}"></span><span class="rm"><span class="rn">Խաղասենյակ</span><span class="rs">${c.setup?"Խաղերը սեղաններին են՝ "+hm(c.setup.at):"Խաղերը սեղաններին դեռ նշված չեն"}${c.tidy?", խաղալիքներն իրենց տեղերում են՝ "+hm(c.tidy.at):""}</span></span></div>`);
+    if(n.incidents.length){const x=n.incidents[0];play.push(row("nl-inc",x.day===S.day?"s-bad":"","Դեպքեր, վերջին 7 օրը",(x.day===S.day?"Այսօր ":dm(x.day)+", ")+hm(x.at)+", "+x.type+(x.names?", "+x.names:""),String(n.incidents.length)))}}
+  if(n.hasClean){const c=n.clean,left=N_LEFT(c).length,tot=c.areas.length,bad=c.end&&(left||!c.end.bags);
+    clean.push(row("nl-clean",bad?"s-warn":c.end||tot-left?"s-play":"","Մաքրություն",c.end?"Օրն ավարտված է, "+hm(c.end.at)+(left?", մնացել է "+left+" տեղամաս":"")+(c.end.bags?"":", աղբը դեռ դուրս չի տարվել"):tot-left?"Պատրաստ է "+(tot-left)+" տեղամաս":"Այսօր դեռ նշումներ չկան",(tot-left)+"/"+tot,bad));
+    clean.push(row("nl-buy",n.supplies.length?"s-warn":"","Գնել մաքրության համար",n.supplies.length?n.supplies.map(x=>x.note||x.label).join(", "):"Հիմա ոչինչ պետք չէ",n.supplies.length?String(n.supplies.length):"",!!n.supplies.length))}
+  return {play,clean};
+}
+function nlSec(){const r=nlRows();return r?sec("Խաղասենյակ և մաքրություն",null,panel(r.play.concat(r.clean).join(""))):""}
+function nlTiles(){const r=nlRows();if(!r)return "";const t=(n,l)=>l.length?`<div class="tile w2"><div class="tl">${n}</div><div class="panel">${l.join("")}</div></div>`:"";return `<div class="dash">${t("Խաղասենյակ",r.play)}${t("Մաքրություն",r.clean)}</div>`}
+function nlSheet(type){
+  const n=S.nl;if(!n)return "";const close=`<div class="acts"><button class="btn full line" data-act="close">Փակել</button></div>`;
+  if(type==="nlInc")return `<div class="sh-n" style="margin-bottom:6px">Դեպքեր, վերջին 7 օրը</div>${n.incidents.map(x=>`<div class="ib"><time class="num">${x.day===S.day?"":dm(x.day)+" "}${hm(x.at)}</time><b>${esc(x.type)}${x.names?", "+esc(x.names):""}</b><p class="n-tx">${esc(x.text)}</p><p>${esc(x.by)}</p></div>`).join("")||emptyP("Դեպքեր չկան։")}${close}`;
+  if(type==="nlPlans"){const l=[...n.plans].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)||(a.period<b.period?-1:1));
+    return `<div class="sh-n" style="margin-bottom:16px">Խաղերի պլան</div>${l.map(p=>`<div class="n-plan"><div class="sh-n" style="font-size:17px">${esc(planName(p.type,p.period))}</div>${planStatus(p)}<div class="stack" style="margin-top:14px">${planBody(p)}</div>${isOwner()?`<div class="acts">${p.ok?"":`<button class="btn full pri" data-act="plan-ok" data-id="${esc(p.id)}">Հաստատել</button>`}<button class="btn full line" data-act="plan-edit" data-t="${esc(p.type)}" data-p="${esc(p.period)}">Փոխել</button></div>`:""}</div>`).join("")||emptyP("Պլաններ դեռ չկան։")}${close}`}
+  if(type==="nlClean"){const c=n.clean,fut=a=>a.items.filter(i=>!N_MUST.includes(i.freq)&&i.freq!=="need"&&(i.freq!=="water"||(i.last&&i.last<=addD(S.day,-7)))&&!a.done.includes(i.id));
+    const wk=c.areas.map(a=>[a,fut(a)]).filter(x=>x[1].length);
+    return `<div class="sh-n">Մաքրություն, այսօր</div><div class="sh-s">${c.end?esc(c.end.by)+"ն ավարտել է օրը ժամը "+hm(c.end.at)+"-ին։ "+(c.end.bags?"Աղբի տոպրակները տարել է։":"Աղբի տոպրակները դեռ չի տարել։"):"Օրը դեռ ավարտված չէ։"}</div><div class="stack" style="margin-top:16px">${sec("Տեղամասեր",c.areas.filter(a=>a.ready).length+"/"+c.areas.length,panel(c.areas.map(a=>{const m=mustOf(a),k=m.filter(i=>a.done.includes(i.id)).length,why=c.end&&!a.ready?c.end.why[a.id]:"";
+      return `<div class="row${a.ready?" n-dn":""}"><span class="n-ck${a.ready?" on":""}">${a.ready?N_CHK:""}</span><div class="rm"><div class="rn">${esc(a.name)}</div>${!a.ready&&(why||k)?`<div class="rs${why?" w":""}">${esc([why,k?"արված է "+k+"-ը "+m.length+"-ից":""].filter(Boolean).join(", "))}</div>`:""}</div>${a.ready?`<div class="rt num">${hm(a.at)}</div>`:""}</div>`}).join("")))}
+      ${wk.length?sec("Շաբաթվա և երկշաբաթյա գործեր, որ դեռ արված չեն",null,panel(wk.map(([a,l])=>`<div class="row"><div class="rm"><div class="rn">${esc(a.name)}</div><div class="rs">${esc(l.map(i=>i.label).join(", "))}</div></div></div>`).join(""))):""}</div>${close}`}
+  return `<div class="sh-n" style="margin-bottom:6px">Գնել մաքրության համար</div>${n.supplies.length?panel(n.supplies.map(x=>`<div class="row"><div class="rm"><div class="rn">${esc(x.note||x.label)}</div><div class="rs">${esc(x.by)}, ${dm(x.day)} ${hm(x.at)}</div></div><button class="btn sm" data-act="buy-done" data-id="${esc(x.id)}">Գնված է</button></div>`).join("")):emptyP("Հիմա ոչինչ պետք չէ։")}${close}`;
+}
+const NL_ACTS=new Set(["nf","pcheck","inc-open","inc-send","pl-type","pl-nav","plan-edit","plan-save","plan-ok","area","area-tog","area-save","buy-open","buy-send","end-open","end-send","buy-done","nl-inc","nl-plans","nl-clean","nl-buy"]);
+async function nlAct(b,a){
+  const id=b.dataset.id,f=S.f;
+  if(a==="nf"){blurAll();const k=b.dataset.k,v=b.dataset.v;if(k==="bags")f.bags=!f.bags;else if(b.dataset.m){const l=f[k]=f[k]||[];const i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);if(k==="kids")((S.play&&S.play.kids)||[]).forEach(x=>f.names[x.id]=x.name)}else f[k]=v;render()}
+  else if(a==="pcheck"){const c=(S.play&&S.play.checks)||{},on=!c[id];const r=await nCall("api_playCheck",id,on);if(r.ok&&S.play){const n=S.play.checks=Object.assign({},S.play.checks);if(on)n[id]={at:r.r};else delete n[id];render();refresh()}}
+  else if(a==="inc-open"){if(!f||f.k!=="inc")S.f={k:"inc",kids:[],names:{},type:"",text:""};S.sheet={type:"inc"};render()}
+  else if(a==="inc-send"){blurAll();if(!f.type){toast("Ընտրեք դեպքի տեսակը");return}if(String(f.text).trim().length<3){toast("Կարճ գրեք, թե ինչ է պատահել");return}
+    if(!f.kids.length&&!confirm("Երեխա ընտրված չէ։ Ուղարկե՞լ առանց ընտրելու։"))return;
+    const body={type:f.type,kids:[...f.kids],text:String(f.text).trim()};
+    const r=await nCall("api_incident",{...body,rid:fRid(f,body)});if(r.ok){S.f=null;S.sheet=null;render();toast("Ուղարկված է Իլոնային և Թամարային")}}
+  else if(a==="pl-type"){S.pl={t:b.dataset.v,i:0};render()}
+  else if(a==="pl-nav"){const n=planPeriods(S.pl.t).length;S.pl.i=Math.max(0,Math.min(n-1,S.pl.i+Number(b.dataset.d)));render()}
+  else if(a==="plan-edit"){const t=b.dataset.t,p=b.dataset.p,src=isOwner()?S.nl:S.play,c=planOf(src&&src.plans,t,p)||{tables:[]};
+    S.f={k:"plan",t,p,base:c.id||"",active:c.active||"",mind:c.mind||"",craft:c.craft||""};c.tables.forEach((x,i)=>S.f["table"+i]=x);S.sheet={type:"planEdit",kid:t+p};render()}
+  else if(a==="plan-save"){blurAll();const body={type:f.t,period:f.p,active:f.active,mind:f.mind,craft:f.craft,tables:f.t==="day"?[0,1,2,3].map(i=>f["table"+i]||""):[]};
+    if(![body.active,body.mind,body.craft,...body.tables].some(x=>String(x||"").trim())){toast("Գրեք գոնե մեկ խաղ");return}
+    const r=await nCall("api_planSave",{...body,rid:fRid(f,[body,f.base])},f.base);
+    if(r.ok){const own=isOwner();S.f=null;S.sheet=own?{type:"nlPlans"}:null;render();toast(own?"Պլանը պահպանված և հաստատված է":"Պլանն ուղարկված է Իլոնային");refresh()}
+    else if(r.err==="changed"){await refresh();const src=isOwner()?S.nl:S.play,c=planOf(src&&src.plans,f.t,f.p);if(S.f===f){f.base=c?c.id:"";f.cur=c||null;render()}}}
+  else if(a==="plan-ok"){const r=await nCall("api_planApprove",id);if(r.ok){toast("Պլանը հաստատված է");refresh()}else if(r.err==="changed")refresh()}
+  else if(a==="area"){S.sheet={type:"area",kid:id};render()}
+  else if(a==="area-tog"){const x=S.clean.areas.find(y=>y.id===S.sheet.kid),l=[...areaIds(x)],i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);draftAll()[x.id]=l;draftSave();render()}
+  else if(a==="area-save"){const x=S.clean.areas.find(y=>y.id===id),r=await nCall("api_cleanArea",id,areaIds(x));
+    if(r.ok){delete draftAll()[id];draftSave();if(S.clean)Object.assign(S.clean,r.r);S.sheet=null;render();toast("Պահպանված է");refresh()}}
+  else if(a==="buy-open"){S.f={k:"buy",buy:[],note:""};S.sheet={type:"buy"};render()}
+  else if(a==="buy-send"){blurAll();if(!f.buy.length){toast("Ընտրեք, թե ինչ է վերջացել");return}if(f.buy.includes("other")&&!String(f.note).trim()){toast(N_ERR.need_note);return}
+    const r=await nCall("api_supply",fRid(f,[f.buy,f.note]),f.buy,f.note);if(r.ok){S.f=null;S.sheet=null;render();toast("Ուղարկված է Թամարային");refresh()}}
+  else if(a==="end-open"){if(!f||f.k!=="end"||f.day!==S.day)S.f={k:"end",day:S.day,buy:[],note:"",bags:!!(S.clean&&S.clean.end&&S.clean.end.bags)};
+    const w0=(S.clean&&S.clean.end&&S.clean.end.why)||{};Object.keys(w0).forEach(k=>{const m=N_WHY.find(x=>x[1]===w0[k]);if(!S.f["why_"+k]){S.f["why_"+k]=m?m[0]:"other";if(!m)S.f["txt_"+k]=w0[k]}});S.sheet={type:"end"};render()}
+  else if(a==="end-send"){blurAll();const why={},partial={};
+    for(const x of endLeft()){const k=f["why_"+x.id],t=String(f["txt_"+x.id]||"").trim();if(!k||(k==="other"&&!t)){toast(x.name+"՝ նշեք պատճառը");return}why[x.id]={k,t}}
+    if(f.buy.includes("other")&&!String(f.note).trim()){toast(N_ERR.need_note);return}
+    if(!f.bags&&!confirm("Չեք նշել, որ աղբի տոպրակները վերցրել եք։ Ավարտե՞լ օրը։"))return;
+    S.clean.areas.forEach(x=>{if(!x.ready&&areaIds(x).length)partial[x.id]=areaIds(x)});
+    const body={why,partial,supplies:f.buy,note:f.note,bags:!!f.bags};
+    const r=await nCall("api_cleanFinish",{...body,rid:fRid(f,body)});
+    if(r.ok){Object.keys(partial).forEach(k=>delete draftAll()[k]);draftSave();S.f=null;if(S.clean)Object.assign(S.clean,r.r);S.sheet=null;render();toast("Օրն ավարտված է։ Թամարան տեղեկացված է։");refresh()}}
+  else if(a==="buy-done"){const r=await nCall("api_supplyDone",id);if(r.ok){if(S.nl)S.nl.supplies=S.nl.supplies.filter(x=>x.id!==id);render();toast("Նշված է");refresh()}}
+  else if(a==="nl-inc"||a==="nl-plans"||a==="nl-clean"||a==="nl-buy"){S.sheet={type:{"nl-inc":"nlInc","nl-plans":"nlPlans","nl-clean":"nlClean","nl-buy":"nlBuy"}[a]};render()}
+}
+
 /* ---------- sheet (child card) ---------- */
 function sheetHtml(D,now){
   const sh=S.sheet;if(!sh)return"";
+  if(sh.type==="inc")return S.f?incHtml():"";
+  if(sh.type==="planEdit")return S.f?planEditHtml():"";
+  if(sh.type==="area")return areaHtml();
+  if(sh.type==="end")return S.f?endHtml():"";
+  if(sh.type==="buy")return S.f?buyHtml():"";
+  if(/^nl/.test(sh.type))return nlSheet(sh.type);
   if(sh.type==="handover")return handoverHtml();
   if(sh.type==="kidEdit")return kidEditHtml();
   if(sh.type==="club")return clubFormHtml();
@@ -1123,7 +1339,7 @@ function sheetHtml(D,now){
     if(!k.inCenter&&k.place==="none")acts.push(["absent","Այսօր չի գալու"]);
     if(k.inCenter&&k.place!=="play"&&k.place!=="class")acts.push(["play","Խաղասենյակ"]);
   }
-  if(role!=="cook"&&k.inCenter)acts.push(["home","Գնաց տուն"]);
+  if(["owner","coord","teacher"].includes(role)&&k.inCenter)acts.push(["home","Գնաց տուն"]);
   if(role==="cook"&&k.inCenter){if(k.place!=="meal")acts.push(["meal","Նստեց ուտելու",1]);else acts.push(["ate","Կերավ",1])}
   const tl=timeline(k,now).slice().reverse();
   const doneSubj=Object.keys(k.done);
@@ -1164,6 +1380,7 @@ function tabsFor(role,D,now){
   const al=alerts(D,now).length,late=liveRoutes().filter(r=>rstat(r,now).st==="late").length;
   if(role==="owner")return[["now","Հիմա","home",al],["road","Ճամփա","road",late],["pay","Վճար","wallet",0],["report","Ամփոփ","chart",0],["team","Թիմ","team",0]];
   if(role==="coord")return[["lessons","Դասեր","student",0],["door","Գալ-գնալ","door",0],["road","Ճամփա","road",late],["pay","Վճար","wallet",0],["now","Կենտրոն","home",al]];
+  if(role==="play")return[["today","Այսօր","home",0],["plan","Պլան","book",0]];
   return[];
 }
 const WDF=["Կիրակի","Երկուշաբթի","Երեքշաբթի","Չորեքշաբթի","Հինգշաբթի","Ուրբաթ","Շաբաթ"],MG=["հունվարի","փետրվարի","մարտի","ապրիլի","մայիսի","հունիսի","հուլիսի","օգոստոսի","սեպտեմբերի","հոկտեմբերի","նոյեմբերի","դեկտեմբերի"];
@@ -1173,16 +1390,21 @@ function heroFor(tab,D,now){
   const me=meS(),r=me.role;let l1,title=me.name,kpi=null,ovl=false,sub="";
   if(r==="teacher"||(r==="coord"&&tab==="lessons")){l1=mySubjects().join(", ")||ROLE[r];kpi=[D.kids.filter(k=>k.place==="class"&&k.teacher===me.id).length,"երեխա հիմա ձեզ մոտ է"];ovl=!!dueBanner(now)}
   else if(r==="cook"){l1="Խոհանոց";kpi=[D.kids.filter(k=>k.inCenter&&!k.ate&&k.place!=="meal").length,"երեխա դեռ չի կերել"]}
+  else if(r==="play"){l1=dateHy(now);if(tab==="plan")title="Պլան";else if(S.play)kpi=[S.play.kids.length,"երեխա խաղասենյակում"]}
+  else if(r==="cleaner"){l1=dateHy(now);if(S.clean)kpi=[S.clean.areas.filter(a=>a.ready).length,"տեղամաս "+S.clean.areas.length+"-ից պատրաստ է"]}
   else if(tab==="now"){l1=dateHy(now);kpi=[D.kids.filter(k=>k.inCenter).length,"երեխա հիմա կենտրոնում է"];ovl=true}
   else{l1=me.name;title=TT[tab]||me.name;sub=dateHy(now)}
   const acts=`<div class="hacts"><button class="hb2" data-act="docs" aria-label="Փաստաթղթեր">${ic("book")}${S.docsUnread?`<span class="bd dot"></span>`:""}</button><button class="hb2" data-act="inbox" aria-label="Ծանուցումներ">${ic("bell")}${S.unread?`<span class="bd num${S.unread>(S.unreadSeen||0)?" pop":""}">${S.unread>99?"99+":S.unread}</span>`:""}</button><button class="hb2" data-act="logout" aria-label="Ելք">${ic("out")}</button></div>`;
-  const dt=(r==="teacher"||(r==="coord"&&tab==="lessons"))?(mySubjects().join(", ")||ROLE[r]):r==="cook"?"Խոհանոց":(TT[tab]||"Հիմա");
+  const dt=(r==="teacher"||(r==="coord"&&tab==="lessons"))?(mySubjects().join(", ")||ROLE[r]):r==="cook"?"Խոհանոց":r==="play"?(tab==="plan"?"Պլան":"Խաղասենյակ"):r==="cleaner"?"Մաքրություն":(TT[tab]||"Հիմա");
   return `<section class="hero"><div class="dhead"><h1>${esc(dt)}</h1><span>${esc(dateHy(now))}</span>${S.lastSync?`<span class="fresh">թարմացվել է ${hm(S.lastSync)}</span>`:""}</div><div class="hero-top"><div><small>${esc(l1)}</small><b>${esc(title)}</b></div>${acts}</div>${kpi?`<div class="kpi"><b class="num">${kpi[0]}</b><span>${kpi[1]}</span></div>`:sub?`<div class="hsub">${esc(sub)}</div>`:""}</section>`;
 }
 function screen(tab,D,now){
   const role=meS().role;
   if(role==="teacher")return teacherScreen(D,now);
   if(role==="cook")return cookScreen(D,now);
+  if(role==="play")return playScreen(tab,now);
+  if(role==="cleaner")return cleanScreen();
+  if(role!=="owner"&&role!=="coord")return emptyP("Ձեր բաժինը դեռ պատրաստ չէ։ Դիմեք Իլոնային։");
   if(tab==="lessons")return teacherScreen(D,now);
   if(tab==="door")return doorScreen(D,now);
   if(tab==="road")return routesScreen(D,now,true);
@@ -1285,13 +1507,14 @@ async function mark(kind,kid,subject,who,other){
 let busy=false;
 let lastSig="";
 function setBadge(n){try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
-function sigOf(st){return JSON.stringify([st.contacts,st.unread,st.me&&st.me.id,st.kids,st.staff,st.settings,st.marks,st.routes,st.noSchool])}
+function sigOf(st){return JSON.stringify([st.contacts,st.unread,st.me&&st.me.id,st.kids,st.staff,st.settings,st.marks,st.routes,st.noSchool,st.clubs,st.play,st.clean,st.nl])}
 function applyState(st,t0,off){S.lastSync=Date.now();
   const was=S.me;
   if(!S.docsTried){S.docsTried=1;setTimeout(()=>api("api_docs",S.code).then(l=>{S.docs=l;S.docsUnread=docsUnreadN();render();docPrefetch()}).catch(()=>{}),800)}
   S.offset=t0==null?off:st.serverNow-Math.round((t0+Date.now())/2);S.day=st.day;S.me=st.me.id;S.staff=st.staff.sort((a,b)=>a.order-b.order);S.kids=st.kids;S.settings=st.settings;
   S.unread=st.unread||0;setBadge(S.unread);S.contacts=st.contacts||{};
   S.marks=st.marks.concat(queuedAsMarks());S.routes=st.routes||[];S.clubs=st.clubs||[];S.noSchool=!!st.noSchool;S.sheetUrl=st.sheetUrl||"";S.offline=Q.get().length>0;
+  if(!(t0&&S.nlAt&&S.nlAt>t0)){S.play=st.play||null;S.clean=st.clean||null;S.nl=st.nl||null} /* ответ, начатый до сохранения, не затирает новое */
   try{if(("Notification" in window)&&Notification.permission==="granted"&&ls.get("vk-push-me")!==S.me&&"PushManager" in window&&!S.subTry){S.subTry=1;subscribePush(false).catch(()=>{}).finally(()=>{setTimeout(()=>{S.subTry=0},120000)})}}catch(e){}
 }
 /* Последние данные хранятся в телефоне: при открытии экран показывается сразу, свежие данные подтягиваются следом */
@@ -1303,17 +1526,17 @@ function prefetchSections(){if(S.prefetched)return;S.prefetched=1;const r=(meS()
   },300)}
 function saveState(st){try{localStorage.setItem("vk-state",JSON.stringify({st,off:S.offset,me:S.me,code:S.code.slice(-2)}))}catch(e){}}
 function loadState(){try{const c=JSON.parse(localStorage.getItem("vk-state")||"null");if(!c||!c.st||c.me!==S.me||c.code!==S.code.slice(-2))return false;
-  const st=c.st;if(st.day!==dayKey(Date.now()+(c.off||0)))st.marks=[];
+  const st=c.st;if(st.day!==dayKey(Date.now()+(c.off||0))){st.marks=[];st.play=st.clean=st.nl=null}
   applyState(st,null,c.off||0);S.cached=1;return true}catch(e){return false}}
 async function refresh(){
   if(busy||!S.code||S.phase!=="app")return;busy=true;
   let changed=true;
-  try{await flush();const t0=Date.now(),st=await api("api_state",S.code);const sig=sigOf(st);changed=sig!==lastSig||Q.get().length>0||S.offline||S.cached;lastSig=sig;applyState(st,t0);S.cached=0;saveState(st);prefetchSections()}
+  try{await flush();const t0=Date.now(),code=S.code,st=await api("api_state",code);if(code!==S.code){setTimeout(refresh,0);return}const sig=sigOf(st);changed=sig!==lastSig||Q.get().length>0||S.offline||S.cached;lastSig=sig;applyState(st,t0);S.cached=0;saveState(st);prefetchSections()}
   catch(e){if(/bad_pin|locked/.test(e.message)){busy=false;logout("Կոդը այլևս չի գործում։ Մուտք գործեք նորից։");return}S.offline=true}
   finally{busy=false}
   if(changed)render();
 }
-function logout(msg){S.docs=null;S.docsTried=0;S.docsUnread=0;S.pay=null;S.admin=null;S.code="";S.me=null;S.pin="";S.pinErr=msg||"";S.sheet=null;S.week=null;S.tab=null;S.marks=[];S.staff=[];ls.set("vk-code",null);ls.set("vk-me",null);ls.set("vk-tab",null);ls.set("vk-state",null);ls.set("vk-pay",null);S.phase="code";render()}
+function logout(msg){S.play=S.clean=S.nl=S.f=S.pl=S.cd=S.inbox=S.docReads=S.doc=null;S.nlAt=0;S.kids=[];S.routes=[];S.contacts={};S.clubs=[];S.sheetUrl="";ls.set("vk-clean",null);S.docs=null;S.docsTried=0;S.docsUnread=0;S.pay=null;S.admin=null;S.code="";S.me=null;S.pin="";S.pinErr=msg||"";S.sheet=null;S.week=null;S.tab=null;S.marks=[];S.staff=[];ls.set("vk-code",null);ls.set("vk-me",null);ls.set("vk-tab",null);ls.set("vk-state",null);ls.set("vk-pay",null);S.phase="code";render()}
 async function tryLogin(){
   if(S.busyPin)return;if(!/^(\d{6}|\d{8})$/.test(S.pin)){S.pinErr="Կոդը 6 կամ 8 թիվ է";pinUpdate();return}
   S.busyPin=true;S.pinErr="";render();
@@ -1326,7 +1549,7 @@ async function tryLogin(){
 
 /* ---------- events ---------- */
 /* Кнопки, которые ждут ответа сервера: сразу показывают «идёт», повторные нажатия не отправляются */
-const SLOW=new Set(["club-save","club-del","pay-save","pay-promise","pay-del","doc-read","push-test","week","save-settings","add-kid","kid-save","st-code","st-off","st-on","st-add","leave","back","delmark","noschool","noschool-off","absent","absent-off","assign","comeback"]);
+const SLOW=new Set(["pcheck","inc-send","plan-save","plan-ok","area-save","buy-send","end-send","buy-done","club-save","club-del","pay-save","pay-promise","pay-del","doc-read","push-test","week","save-settings","add-kid","kid-save","st-code","st-off","st-on","st-add","leave","back","delmark","noschool","noschool-off","absent","absent-off","assign","comeback"]);
 const inFlight=new Set();
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -1335,6 +1558,7 @@ document.addEventListener("click",async e=>{
     try{await act(e,b,a)}finally{inFlight.delete(key);b.classList.remove("busy");b.removeAttribute("aria-busy")}return}
   return act(e,b,a)});
 async function act(e,b,a){
+  if(NL_ACTS.has(a))return nlAct(b,a);
   if(a==="open"){S.sheet={type:"kid",kid:b.dataset.kid};render()}
   else if(a==="myroute"){S.sheet={type:"myroute"};render()}
   else if(a==="club-open"){S.sheet={type:"club",kid:b.dataset.kid,id:b.dataset.id||""};render()}
@@ -1415,7 +1639,8 @@ async function act(e,b,a){
     if(name.length<2){er.textContent="Գրեք երեխայի անունը";n.focus();return}n.blur();try{await api("api_addKid",S.code,name,g.value);toast(name+" — ավելացված է");refresh()}catch(err){toast("Չպահպանվեց")}}
 }
 document.addEventListener("input",e=>{
-  const t=e.target;if(S.edit&&t.dataset){if(t.dataset.f){S.edit[t.dataset.f]=t.value}else if(t.dataset.c!==undefined&&t.dataset.k){S.edit.contacts[Number(t.dataset.c)][t.dataset.k]=t.value}else if(t.dataset.t){(S.edit[t.dataset.t]=S.edit[t.dataset.t]||[])[Number(t.dataset.i)]=t.value}}
+  const t=e.target;if(S.f&&t.dataset&&t.dataset.nf)S.f[t.dataset.nf]=t.value;
+  if(S.edit&&t.dataset){if(t.dataset.f){S.edit[t.dataset.f]=t.value}else if(t.dataset.c!==undefined&&t.dataset.k){S.edit.contacts[Number(t.dataset.c)][t.dataset.k]=t.value}else if(t.dataset.t){(S.edit[t.dataset.t]=S.edit[t.dataset.t]||[])[Number(t.dataset.i)]=t.value}}
   if(e.target.id==="q"){S.q=e.target.value;render()}
   else if(e.target.id==="new-name"){const er=document.getElementById("new-err");if(er)er.textContent=""}
 });
